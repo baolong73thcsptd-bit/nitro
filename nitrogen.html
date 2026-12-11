@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitrogen (N) - Nguyên Tố Hóa Học Số 7</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background-color: #2563EB; color: #f8fafc; line-height: 1.6; padding-bottom: 40px; }
+  nav { background: #0f172a; color: #f8fafc; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  nav .logo { font-weight: bold; color: #93c5fd; font-size: 1.2rem; }
+  nav a { color: #e2e8f0; text-decoration: none; margin-left: 20px; }
+  .wrap { max-width: 1050px; margin: 30px auto; padding: 0 20px; }
+  
+  .hero { display: flex; gap: 30px; background: #0f172a; padding: 30px; border-radius: 18px; align-items: center; margin-bottom: 35px; flex-wrap: wrap; }
+  .tile { width: 200px; height: 200px; border: 3px solid #93c5fd; border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(37, 99, 235, 0.25); flex-shrink: 0; }
+  .tile-top { display: flex; justify-content: space-between; color: #93c5fd; font-weight: bold; }
+  .tile-sym { font-size: 4.5rem; font-weight: 800; text-align: center; line-height: 1; }
+  .tile-bot { text-align: center; }
+  .hero-text { flex: 1; min-width: 260px; }
+  .badge { background: #2563EB; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-bottom: 10px; border: 1px solid #93c5fd; }
+  .hero-text h1 { font-size: 2.3rem; margin-bottom: 10px; }
+  .hero-text p { color: #cbd5e1; }
+  .stats { display: flex; gap: 25px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #334155; flex-wrap: wrap; }
+  .stats div span { display: block; font-size: 0.8rem; color: #94a3b8; }
+  .stats div strong { color: #93c5fd; }
+
+  h2.title { color: #0f172a; font-size: 1.65rem; font-weight: 800; margin: 35px 0 15px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+  .dark-box { background: #0f172a; padding: 25px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+  .dark-box h3 { color: #93c5fd; margin-bottom: 15px; }
+  .dark-box p { color: #cbd5e1; }
+  
+  /* Nguyên tử Bohr N (Z=7) */
+  .atom { position: relative; width: 195px; height: 195px; margin: 10px auto; display: flex; align-items: center; justify-content: center; }
+  .core { width: 44px; height: 44px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: bold; box-shadow: 0 0 14px #60a5fa; z-index: 2; }
+  .ring { position: absolute; border: 1px dashed #93c5fd; border-radius: 50%; animation: rot linear infinite; }
+  .r1 { width: 95px; height: 95px; animation-duration: 3s; }
+  .r2 { width: 175px; height: 175px; animation-duration: 5.5s; }
+  .dot { position: absolute; width: 10px; height: 10px; background: #38bdf8; border-radius: 50%; top: -5px; left: calc(50% - 5px); }
+  .dot.b { top: auto; bottom: -5px; }
+  .dot.l { top: calc(50% - 5px); left: -5px; }
+  .dot.r { top: calc(50% - 5px); left: auto; right: -5px; }
+  .dot.tr { top: 20px; right: 20px; left: auto; }
+  @keyframes rot { 100% { transform: rotate(360deg); } }
+
+  /* Mô phỏng Phân tử N2 & Nitơ lỏng */
+  .stage { display: flex; align-items: center; justify-content: center; background: #1e293b; border-radius: 10px; padding: 15px; height: 145px; margin: 15px 0; position: relative; overflow: hidden; }
+  .n2-mol { display: flex; align-items: center; gap: 18px; animation: float 2.2s ease-in-out infinite alternate; }
+  .n-atom { width: 34px; height: 34px; background: #2563eb; border: 2px solid #93c5fd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85rem; box-shadow: 0 0 12px #3b82f6; }
+  .triple-bond { display: flex; flex-direction: column; gap: 4px; width: 28px; }
+  .triple-bond span { height: 2px; background: #93c5fd; display: block; }
+  @keyframes float { 0% { transform: translateY(-8px) rotate(-4deg); } 100% { transform: translateY(8px) rotate(4deg); } }
+
+  .liq-box { width: 100%; height: 100%; background: linear-gradient(180deg, #1e293b 35%, #0284c7 35%); border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 15px; position: relative; }
+  .temp-tag { position: absolute; top: 10px; right: 12px; background: #0f172a; color: #38bdf8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+  .vapor { font-size: 0.85rem; color: #e0f2fe; font-weight: bold; }
+  .hide { display: none !important; }
+
+  .btns { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+  button { background: #93c5fd; color: #0f172a; border: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  button.sec { background: transparent; border: 1px solid #93c5fd; color: #93c5fd; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: #0f172a; color: #cbd5e1; padding: 22px; border-radius: 14px; border-top: 3px solid #93c5fd; }
+  .card h3 { margin-bottom: 8px; color: #93c5fd; }
+  
+  table { width: 100%; background: #0f172a; color: #e2e8f0; border-radius: 14px; overflow: hidden; border-collapse: collapse; }
+  th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #1e293b; }
+  th { background: #090d16; color: #93c5fd; width: 35%; }
+  tr:last-child td, tr:last-child th { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚛️ BẢNG TUẦN HOÀN</div>
+  <div>
+    <a href="#m">Mô Hình</a>
+    <a href="#u">Ứng Dụng</a>
+    <a href="#t">Tính Chất</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="tile">
+      <div class="tile-top"><span>7</span><span>2 / 5</span></div>
+      <div class="tile-sym">N</div>
+      <div class="tile-bot"><strong>Nitrogen</strong><br><small>14,007 u</small></div>
+    </div>
+    <div class="hero-text">
+      <span class="badge">Phi kim • Nhóm VA • Chu kỳ 2</span>
+      <h1>Nitrogen (Nitơ)</h1>
+      <p>Chiếm tới 78% thể tích khí quyển Trái Đất, Nitrogen là chất khí không màu, không mùi và rất trơ ở nhiệt độ thường nhờ liên kết ba bền vững, nhưng lại là thành phần không thể thiếu trong ADN và protein của mọi sinh vật.</p>
+      <div class="stats">
+        <div><span>Cấu hình e</span><strong>[He] 2s² 2p³</strong></div>
+        <div><span>Độ âm điện</span><strong>3,04</strong></div>
+        <div><span>Nóng chảy</span><strong>-210,0 °C</strong></div>
+        <div><span>Điểm sôi</span><strong>-195,8 °C</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="m" class="title">🔬 Mô Hình Nguyên Tử & Trạng Thái Nitơ</h2>
+  <section class="grid-2">
+    <article class="dark-box">
+      <h3>Mô Hình Nguyên Tử Bohr (Z = 7)</h3>
+      <div class="atom">
+        <div class="core">7p 7n</div>
+        <div class="ring r1"><span class="dot"></span><span class="dot b"></span></div>
+        <div class="ring r2"><span class="dot"></span><span class="dot b"></span><span class="dot l"></span><span class="dot r"></span><span class="dot tr"></span></div>
+      </div>
+      <p><small>Phân bố electron: 2 lớp (2, 5). Có 5 electron lớp ngoài cùng, dễ góp chung 3 electron tạo liên kết ba N≡N cực bền.</small></p>
+    </article>
+
+    <article class="dark-box">
+      <h3>Phân Tử N₂ & Nitơ Lỏng Làm Lạnh</h3>
+      <div class="stage">
+        <div id="vGas" class="n2-mol">
+          <div class="n-atom">N</div>
+          <div class="triple-bond"><span></span><span></span><span></span></div>
+          <div class="n-atom">N</div>
+        </div>
+        <div id="vLiq" class="liq-box hide">
+          <span class="temp-tag">-195,8 °C</span>
+          <span class="vapor">❄️ Nitơ Lỏng (Liquid N₂)</span>
+        </div>
+      </div>
+      <div class="btns">
+        <button id="bGas" onclick="setState('gas')">💨 Phân Tử Khí N₂</button>
+        <button id="bLiq" class="sec" onclick="setState('liq')">❄️ Nitơ Lỏng (-196°C)</button>
+      </div>
+      <p id="sTxt"><small><strong>Khí N₂ (25°C):</strong> Hai nguyên tử liên kết ba (N≡N) siêu bền, làm khí Nitơ trơ về mặt hóa học ở nhiệt độ thường.</small></p>
+    </article>
+  </section>
+
+  <h2 id="u" class="title">⚡ Ứng Dụng Thực Tiễn</h2>
+  <section class="grid-3">
+    <div class="card"><h3>🌱 Sản Xuất Phân Bón</h3><p>Tổng hợp Amoniac (NH₃) theo quy trình Haber-Bosch để sản xuất phân đạm urê nuôi sống nông nghiệp toàn cầu.</p></div>
+    <div class="card"><h3>❄️ Làm Lạnh Sâu & Y Học</h3><p>Nitơ lỏng ở -196 °C dùng để bảo quản tế bào gốc, mẫu sinh học, thực phẩm đông lạnh nhanh và làm mát siêu dẫn.</p></div>
+    <div class="card"><h3>📦 Bảo Quản & An Toàn</h3><p>Bơm khí trơ vào bao bì thực phẩm chống oxy hóa, bơm lốp máy bay và ngăn cháy nổ trong bồn chứa hóa chất.</p></div>
+  </section>
+
+  <h2 id="t" class="title">📊 Đặc Tính Cơ Bản</h2>
+  <table>
+    <tr><th>Ký hiệu & Số hiệu</th><td>N — Số 7</td></tr>
+    <tr><th>Khối lượng riêng</th><td>1,251 g/L (Khí ở 0 °C) — 0,808 g/cm³ (Dạng lỏng)</td></tr>
+    <tr><th>Tỷ lệ trong khí quyển</th><td>78,08% thể tích không khí khô</td></tr>
+    <tr><th>Phát hiện</th><td>Daniel Rutherford phân lập năm 1772</td></tr>
+  </table>
+</main>
+
+<script>
+function setState(st) {
+  const isGas = st === 'gas';
+  document.getElementById('vGas').classList.toggle('hide', !isGas);
+  document.getElementById('vLiq').classList.toggle('hide', isGas);
+  document.getElementById('bGas').className = isGas ? '' : 'sec';
+  document.getElementById('bLiq').className = isGas ? 'sec' : '';
+  document.getElementById('sTxt').innerHTML = isGas
+    ? '<small><strong>Khí N₂ (25°C):</strong> Hai nguyên tử liên kết ba (N≡N) siêu bền, làm khí Nitơ trơ về mặt hóa học ở nhiệt độ thường.</small>'
